@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  backend:
+    build: ./backend
+    container_name: todo-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    volumes:
+      - ./backend:/src
+      - todo_sqlite:/app
+  frontend:
+    build: ./frontend
+    container_name: todo-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_HTTP=http://localhost:5000/graphql
+      - VITE_API_WS=ws://localhost:5000/graphql
+    depends_on:
+      - backend
+
+volumes:
+  todo_sqlite:
